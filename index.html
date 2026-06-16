@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For My Jerlin ❤️ — A Little World of Love</title>
+  <meta name="description" content="A magical, interactive love letter website made just for Jerlin — full of games, surprises, and heartfelt moments." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Floating background particles -->
+  <div id="bg-particles" aria-hidden="true"></div>
+  <!-- Cursor heart trail container -->
+  <div id="heart-trail" aria-hidden="true"></div>
+
+  <!-- ════════════ NAVIGATION ════════════ -->
+  <nav id="main-nav">
+    <span class="nav-logo">💖</span>
+    <div class="nav-links">
+      <a href="#hero">Home</a>
+      <a href="#wheel-section">Spin</a>
+      <a href="#bubble-section">Bubbles</a>
+      <a href="#love-reason">Love</a>
+      <a href="#timer-section">Timer</a>
+      <a href="#letter-section">Letter</a>
+      <a href="#timeline-section">Memories</a>
+    </div>
+    <button id="nav-toggle" aria-label="Toggle menu">☰</button>
+  </nav>
+
+  <!-- ════════════ 1. HERO ════════════ -->
+  <section id="hero">
+    <div class="hero-content">
+      <p class="hero-subtitle">this little world is made just for</p>
+      <h1 id="hero-name">Jerlin</h1>
+      <p class="hero-tagline">my favourite person in the whole universe 🌌</p>
+      <a href="#wheel-section" class="hero-cta">Explore Your Surprises ✨</a>
+    </div>
+    <div class="hero-scroll-hint">
+      <span>scroll down</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- ════════════ 2. SPIN THE WHEEL ════════════ -->
+  <section id="wheel-section">
+    <h2 class="section-title">🎡 Spin the Wheel</h2>
+    <p class="section-subtitle">Can't decide what to do? Let fate choose our next date!</p>
+    <div class="wheel-wrapper">
+      <div class="wheel-pointer">▼</div>
+      <canvas id="wheel-canvas" width="380" height="380"></canvas>
+    </div>
+    <button id="spin-btn">SPIN! 🎰</button>
+    <div id="wheel-result" class="hidden">
+      <p>We're doing…</p>
+      <span id="wheel-result-text"></span>
+    </div>
+  </section>
+
+  <!-- ════════════ 3. POP THE BUBBLE ════════════ -->
+  <section id="bubble-section">
+    <h2 class="section-title">🫧 Pop the Bubbles</h2>
+    <p class="section-subtitle">Each bubble holds a sweet little secret — pop them all!</p>
+    <div id="bubble-counter">Bubbles left: <span id="bubbles-remaining">15</span> / 15</div>
+    <div id="bubble-arena"></div>
+    <button id="bubble-reset-btn" class="hidden">Reset Bubbles 🫧</button>
+    <div id="bubble-message" class="hidden">
+      <span id="bubble-message-text"></span>
+      <button id="bubble-message-close">💕</button>
+    </div>
+  </section>
+
+  <!-- ════════════ 4. WHY I LOVE YOU ════════════ -->
+  <section id="love-reason">
+    <h2 class="section-title">💝 Why I Love You</h2>
+    <p class="section-subtitle">Click the button and watch the magic unfold…</p>
+    <div id="love-card">
+      <p id="love-text">Click below to find out!</p>
+    </div>
+    <button id="love-btn">Tell Me a Reason 💌</button>
+    <canvas id="confetti-canvas"></canvas>
+  </section>
+
+  <!-- ════════════ 5. RELATIONSHIP TIMER ════════════ -->
+  <section id="timer-section">
+    <h2 class="section-title">⏳ Our Love Timer</h2>
+    <p class="section-subtitle">Every second with you is a second well spent</p>
+    <div class="timer-grid">
+      <div class="timer-card">
+        <span id="timer-days" class="timer-value">0</span>
+        <span class="timer-label">Days</span>
+      </div>
+      <div class="timer-card">
+        <span id="timer-hours" class="timer-value">0</span>
+        <span class="timer-label">Hours</span>
+      </div>
+      <div class="timer-card">
+        <span id="timer-minutes" class="timer-value">0</span>
+        <span class="timer-label">Minutes</span>
+      </div>
+      <div class="timer-card">
+        <span id="timer-seconds" class="timer-value">0</span>
+        <span class="timer-label">Seconds</span>
+      </div>
+    </div>
+    <p class="timer-since">since July 3, 2025 — 7:27 PM 💍</p>
+  </section>
+
+  <!-- ════════════ 6. MYSTERY LOVE LETTER ════════════ -->
+  <section id="letter-section">
+    <h2 class="section-title">💌 A Mystery Love Letter</h2>
+    <p class="section-subtitle">Go on… open it. I dare you. 😏</p>
+    <div id="envelope-wrapper">
+      <div id="envelope" class="sealed">
+        <div class="envelope-flap"></div>
+        <div class="envelope-body">
+          <div class="envelope-seal">💗</div>
+          <p class="envelope-hint">tap to open</p>
+        </div>
+        <div class="letter-paper">
+          <p class="letter-greeting">My Dearest Jerlin,</p>
+          <p class="letter-body">
+            From the moment you walked into my life, everything changed.
+            You turned my ordinary days into something extraordinary.
+            Your laugh is my favorite sound, your smile is my favorite view,
+            and being with you is my favorite place to be.<br><br>
+            I don't know what I did to deserve someone as amazing as you,
+            but I promise to spend every day making sure you know
+            how deeply, wildly, and completely you are loved.<br><br>
+            You're not just my partner — you're my best friend,
+            my biggest adventure, and my safest place to fall.<br><br>
+            I love you more than words could ever say.
+            But I'll never stop trying. 💖
+          </p>
+          <p class="letter-sign">Forever yours,<br>With all my love ❤️</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════ 7. MEMORY TIMELINE ════════════ -->
+  <section id="timeline-section">
+    <h2 class="section-title">🗺️ Our Memory Map</h2>
+    <p class="section-subtitle">Every milestone that made us… us 💕</p>
+    <div class="timeline">
+      <div class="timeline-line"></div>
+
+      <div class="timeline-item" data-aos="left">
+        <div class="timeline-icon">💍</div>
+        <div class="timeline-card">
+          <span class="timeline-date">July 3, 2025</span>
+          <h3>The Proposal</h3>
+          <p>The day I asked, and the day my world changed forever. The beginning of our beautiful forever. 💍✨</p>
+        </div>
+      </div>
+
+      <div class="timeline-item" data-aos="right">
+        <div class="timeline-icon">🤗</div>
+        <div class="timeline-card">
+          <span class="timeline-date">July 12, 2025</span>
+          <h3>First Hug & Neck Kiss</h3>
+          <p>That moment when I held you close for the first time — I never wanted to let go. Your warmth became my home. 🤗💋</p>
+        </div>
+      </div>
+
+      <div class="timeline-item" data-aos="left">
+        <div class="timeline-icon">💋</div>
+        <div class="timeline-card">
+          <span class="timeline-date">August 18, 2025</span>
+          <h3>First Kiss</h3>
+          <p>Time stopped. The whole world disappeared. It was just you and me, and that perfect, electric moment. 💋💫</p>
+        </div>
+      </div>
+
+      <div class="timeline-item" data-aos="right">
+        <div class="timeline-icon">🔥</div>
+        <div class="timeline-card">
+          <span class="timeline-date">September 24, 2025</span>
+          <h3>First Make Out</h3>
+          <p>Sparks flew, hearts raced, and the chemistry between us was absolutely undeniable. Pure fire. 🔥❤️‍🔥</p>
+        </div>
+      </div>
+
+      <div class="timeline-item" data-aos="left">
+        <div class="timeline-icon">🌧️</div>
+        <div class="timeline-card">
+          <span class="timeline-date">December 7, 2025</span>
+          <h3>Our First Fight</h3>
+          <p>It wasn't easy, but we made it through — stronger, closer, and more in love than ever. Because real love isn't about being perfect — it's about never giving up. 🌧️💪❤️</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════ FOOTER ════════════ -->
+  <footer id="footer">
+    <p>Made with all my love 💖 just for you, <span class="footer-name">Jerlin</span></p>
+    <p class="footer-small">you are my everything ∞</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
